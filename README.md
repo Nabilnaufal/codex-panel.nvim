@@ -18,62 +18,62 @@
 
 ---
 
-## Tentang
+## About
 
-`codex-panel.nvim` menghadirkan panel chat Codex langsung di Neovim. Plugin ini menjalankan `codex app-server` secara lokal dan memakai sesi login Codex CLI, sehingga kamu bisa login dengan akun ChatGPT melalui browser tanpa memasukkan API key ke konfigurasi plugin.
+`codex-panel.nvim` brings the Codex chat panel right into Neovim. The plugin runs `codex app-server` locally and uses the Codex CLI login session, so you can sign in with a ChatGPT account through the browser without putting an API key into the plugin configuration.
 
-Panel utama dibuat dengan Lua dan API bawaan Neovim. `dressing.nvim` menyediakan menu pilihan model dan reasoning yang dapat dinavigasi dengan tombol panah; Telescope opsional sebagai backend picker.
+The main panel is built with Lua and Neovim's built-in API. `dressing.nvim` provides the model and reasoning picker menus, which can be navigated with the arrow keys; Telescope is an optional picker backend.
 
-## Fitur
+## Features
 
-- Chat Codex dari panel Neovim dengan pesan pengguna di kanan dan jawaban Codex di kiri.
-- Login ChatGPT melalui browser memakai autentikasi Codex CLI.
-- Menampilkan akun, model aktif, reasoning effort, dan sisa usage jika tersedia dari akun.
-- Memilih model dan reasoning effort lewat menu Neovim.
-- Mengingat model dan reasoning terakhir yang dipilih setelah Neovim dimulai ulang.
-- Paste gambar clipboard atau lampirkan beberapa file/gambar; gambar dikirim sebagai input gambar dan ditampilkan di panel.
-- Riwayat percakapan lewat picker `<C-p>`.
-- Konteks file aktif dan posisi kursor saat panel dibuka dari sebuah file.
-- Persetujuan untuk aksi file/perintah Codex melalui menu Neovim.
-- Enter untuk mengirim pesan; Shift-Enter untuk baris baru.
-- Warna mengikuti highlight/tema Neovim.
+- Chat with Codex from a Neovim panel, with user messages on the right and Codex replies on the left.
+- ChatGPT login through the browser using Codex CLI authentication.
+- Shows the account, active model, reasoning effort, and remaining usage when available from the account.
+- Choose the model and reasoning effort through a Neovim menu.
+- Remembers the last selected model and reasoning after Neovim restarts.
+- Paste an image from the clipboard or attach multiple files/images; images are sent as image input and displayed in the panel.
+- Conversation history through the `<C-p>` picker.
+- Context of the active file and cursor position when the panel is opened from a file.
+- Approval for Codex file/command actions through a Neovim menu.
+- Enter to send a message; Shift-Enter for a new line.
+- Colors follow the Neovim highlight/theme.
 
-## Logo & Teknologi
+## Logo & Technology
 
-| Teknologi | Fungsi | Link |
+| Technology | Purpose | Link |
 | --- | --- | --- |
-| Neovim | Editor dan UI panel | [neovim.io](https://neovim.io/) |
-| Codex CLI | App-server, percakapan, dan autentikasi | [GitHub](https://github.com/openai/codex) |
-| Lua | Bahasa plugin | [lua.org](https://www.lua.org/) |
-| lazy.nvim | Plugin manager yang direkomendasikan | [GitHub](https://github.com/folke/lazy.nvim) |
+| Neovim | Editor and panel UI | [neovim.io](https://neovim.io/) |
+| Codex CLI | App-server, conversations, and authentication | [GitHub](https://github.com/openai/codex) |
+| Lua | Plugin language | [lua.org](https://www.lua.org/) |
+| lazy.nvim | Recommended plugin manager | [GitHub](https://github.com/folke/lazy.nvim) |
 
-## Struktur Project
+## Project Structure
 
 ```text
 .
 |-- assets/
 |   `-- logo.svg
 |-- lua/codex-panel/
-|   |-- init.lua             # UI panel dan integrasi Codex app-server
-|   `-- customizations.lua   # footer, lampiran, dan preview gambar
+|   |-- init.lua             # Panel UI and Codex app-server integration
+|   `-- customizations.lua   # Footer, attachments, and image preview
 |-- LICENSE
 `-- README.md
 ```
 
-## Prasyarat
+## Prerequisites
 
-- Neovim `0.10` atau lebih baru.
-- [Codex CLI](https://github.com/openai/codex) terpasang dan perintah `codex` tersedia di `PATH`.
-- Login ChatGPT di Codex CLI. Jika belum login, jalankan `codex login` di terminal atau pilih `L` / `login` dari panel untuk memulai login browser.
-- `lazy.nvim` atau LazyVim untuk petunjuk instalasi di bawah.
-- [`dressing.nvim`](https://github.com/stevearc/dressing.nvim) untuk menu pilihan dengan navigasi keyboard.
-- Opsional: [`image.nvim`](https://github.com/3rd/image.nvim) untuk preview gambar di terminal yang kompatibel.
+- Neovim `0.10` or newer.
+- [Codex CLI](https://github.com/openai/codex) installed and the `codex` command available on `PATH`.
+- ChatGPT login in Codex CLI. If you are not logged in yet, run `codex login` in a terminal or select `L` / `login` from the panel to start the browser login.
+- `lazy.nvim` or LazyVim for the installation instructions below.
+- [`dressing.nvim`](https://github.com/stevearc/dressing.nvim) for the picker menus with keyboard navigation.
+- Optional: [`image.nvim`](https://github.com/3rd/image.nvim) for image previews in compatible terminals.
 
-> Plugin ini memakai autentikasi Codex CLI yang sudah ada. Jangan taruh token sesi atau API key di file konfigurasi.
+> This plugin uses the existing Codex CLI authentication. Do not put session tokens or API keys in the configuration file.
 
-## Instalasi di LazyVim / lazy.nvim
+## Installation in LazyVim / lazy.nvim
 
-Setelah repo tersedia di GitHub, buat file `lua/plugins/codex_panel.lua` di konfigurasi Neovim dan masukkan spec berikut. Ganti owner jika repo diunggah dengan nama akun berbeda. Contoh ini memakai keymap yang sama dengan konfigurasi Nabil.
+Once the repo is available on GitHub, create a `lua/plugins/codex_panel.lua` file in your Neovim configuration and add the following spec. Change the owner if the repo is uploaded under a different account name. This example uses the same keymaps as Nabil's configuration.
 
 ```lua
 return {
@@ -101,13 +101,13 @@ return {
 }
 ```
 
-Keymap di dalam bagian `keys` adalah contoh konfigurasi dan bebas kamu ganti. `<leader>` mengikuti nilai `mapleader` milik Neovim-mu. Keymap panel seperti `c`, `n`, `m`, dan `r` tetap tersedia terpisah.
+The keymaps in the `keys` section are an example configuration and you are free to change them. `<leader>` follows your Neovim `mapleader` value. Panel keymaps such as `c`, `n`, `m`, and `r` remain available separately.
 
-Simpan file, lalu jalankan `:Lazy sync` dan restart Neovim.
+Save the file, then run `:Lazy sync` and restart Neovim.
 
-### Pengembangan lokal
+### Local development
 
-Untuk mencoba salinan lokal tanpa menunggu instalasi GitHub, gunakan `dir` di spec:
+To try a local copy without waiting for a GitHub install, use `dir` in the spec:
 
 ```lua
 {
@@ -124,53 +124,53 @@ Untuk mencoba salinan lokal tanpa menunggu instalasi GitHub, gunakan `dir` di sp
 }
 ```
 
-## Cara Pakai
+## Usage
 
-Buka panel dengan `<leader>ac` atau jalankan:
+Open the panel with `<leader>ac` or run:
 
 ```vim
 :CodexPanel
 ```
 
-Kalau belum login, tekan `L` di panel atau jalankan `:CodexPanel login`. Browser akan dibuka untuk menyelesaikan login ChatGPT.
+If you are not logged in yet, press `L` in the panel or run `:CodexPanel login`. The browser will open so you can complete the ChatGPT login.
 
-### Shortcut
+### Shortcuts
 
-| Shortcut | Fungsi |
+| Shortcut | Purpose |
 | --- | --- |
-| `<leader>ac` | Buka/tutup panel |
-| `<leader>acm` / `m` | Pilih model |
-| `<leader>acr` / `r` | Pilih reasoning effort |
-| `<C-p>` / `c` | Pilih percakapan sebelumnya |
-| `<C-n>` / `n` | Mulai percakapan baru |
-| `L` | Login ChatGPT |
-| `u` | Refresh informasi usage |
-| `i` / `<C-j>` | Fokus ke kotak chat dan mulai mengetik |
-| `<C-k>` | Fokus ke toolbar panel |
-| `<CR>` di kotak chat | Kirim pesan |
-| `<S-CR>` di kotak chat | Tambah baris baru |
-| `q` | Tutup panel |
+| `<leader>ac` | Open/close the panel |
+| `<leader>acm` / `m` | Choose model |
+| `<leader>acr` / `r` | Choose reasoning effort |
+| `<C-p>` / `c` | Choose a previous conversation |
+| `<C-n>` / `n` | Start a new conversation |
+| `L` | ChatGPT login |
+| `u` | Refresh usage information |
+| `i` / `<C-j>` | Focus the chat box and start typing |
+| `<C-k>` | Focus the panel toolbar |
+| `<CR>` in the chat box | Send message |
+| `<S-CR>` in the chat box | Add a new line |
+| `q` | Close the panel |
 
-Kontrol di toolbar juga bisa diklik dengan mouse.
+The toolbar controls can also be clicked with the mouse.
 
-### Perintah
+### Commands
 
-| Perintah | Fungsi |
+| Command | Purpose |
 | --- | --- |
 | `:CodexPanel` | Toggle panel |
-| `:CodexPanel new` | Percakapan baru |
-| `:CodexPanel chats` | Pilih riwayat percakapan |
-| `:CodexPanel login` | Login ChatGPT lewat browser |
-| `:CodexPanel model` | Pilih model |
-| `:CodexPanel reasoning` | Pilih reasoning effort |
+| `:CodexPanel new` | New conversation |
+| `:CodexPanel chats` | Choose conversation history |
+| `:CodexPanel login` | ChatGPT login through the browser |
+| `:CodexPanel model` | Choose model |
+| `:CodexPanel reasoning` | Choose reasoning effort |
 
 ## Troubleshooting
 
-- **`codex` tidak ditemukan** — pastikan Codex CLI terpasang dan lokasi binarinya masuk `PATH` yang dipakai Neovim.
-- **Login belum terbaca** — jalankan `codex login` dari terminal, atau pilih login dari panel, selesaikan proses browser, lalu buka kembali panel.
-- **Usage tertulis unavailable** — informasi usage dapat tidak tersedia untuk sebagian status akun atau response app-server; chat tetap bisa digunakan.
-- **Panel tidak muncul setelah instalasi** — cek plugin melalui `:Lazy`, jalankan `:Lazy sync`, lalu restart Neovim.
+- **`codex` not found** — make sure Codex CLI is installed and its binary location is on the `PATH` used by Neovim.
+- **Login not recognized** — run `codex login` from a terminal, or choose login from the panel, complete the browser process, then reopen the panel.
+- **Usage shows unavailable** — usage information may be unavailable for some account states or app-server responses; chat still works.
+- **Panel does not appear after installation** — check the plugin via `:Lazy`, run `:Lazy sync`, then restart Neovim.
 
-## Lisensi
+## License
 
-Dirilis ke domain publik di bawah [The Unlicense](./LICENSE).
+Released into the public domain under [The Unlicense](./LICENSE).
